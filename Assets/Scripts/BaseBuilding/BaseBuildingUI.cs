@@ -129,8 +129,16 @@ public class BaseBuildingUI : MonoBehaviour
         if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
         
         backButton.onClick.AddListener(OnBackButtonClick);
-        leftArrowButton.onClick.AddListener(() => ScrollBases(-1));
-        rightArrowButton.onClick.AddListener(() => ScrollBases(1));
+        leftArrowButton.onClick.AddListener(() =>
+        {
+            MenuInterstitial.TryShow();
+            ScrollBases(-1);
+        });
+        rightArrowButton.onClick.AddListener(() =>
+        {
+            MenuInterstitial.TryShow();
+            ScrollBases(1);
+        });
         
         // Setup no energy popup buttons
         if (watchAdButton != null)
@@ -149,6 +157,7 @@ public class BaseBuildingUI : MonoBehaviour
             if (closeNoEnergyButton != null)
             {
                 noEnergyPopupUI.SetCloseButton(closeNoEnergyButton);
+                closeNoEnergyButton.onClick.AddListener(MenuInterstitial.TryShow);
             }
             noEnergyPopupUI.Close();
         }
@@ -170,7 +179,11 @@ public class BaseBuildingUI : MonoBehaviour
         AnimatedButton animatedBuildButton = buildButton.GetComponent<AnimatedButton>();
         if (animatedBuildButton != null)
         {
-            animatedBuildButton.OnPointerDownEvent += () => { isHoldingBuild = true; };
+            animatedBuildButton.OnPointerDownEvent += () =>
+            {
+                isHoldingBuild = true;
+                MenuInterstitial.TryShow();
+            };
             animatedBuildButton.OnPointerUpEvent += () => { isHoldingBuild = false; };
         }
 
@@ -755,6 +768,7 @@ public class BaseBuildingUI : MonoBehaviour
 
     private void OnBackButtonClick()
     {
+        MenuInterstitial.TryShow();
         if (buttonClickSound != null) audioSource.PlayOneShot(buttonClickSound);
         
         // Save any pending changes to disk before exiting building UI

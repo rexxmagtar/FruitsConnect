@@ -82,6 +82,7 @@ namespace JigsawSystem
 
         public void Close()
         {
+            MenuInterstitial.TryShow();
             if (audioSource != null && buttonClickSound != null)
             {
                 audioSource.PlayOneShot(buttonClickSound);

@@ -275,6 +275,8 @@ public class ProgressPurchaseContainer : MonoBehaviour
     /// </summary>
     private void OnPurchaseButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         if (currentParam == null)
         {
             Debug.LogWarning("ProgressPurchaseContainer: No parameter assigned!");

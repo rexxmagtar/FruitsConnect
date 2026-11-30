@@ -359,6 +359,8 @@ public class MainMenuUI : MonoBehaviour
     /// </summary>
     private void OnStartButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         // Play button click sound
         if (buttonClickSound != null && audioSource != null)
         {
@@ -389,6 +391,8 @@ public class MainMenuUI : MonoBehaviour
     
     private void OnSettingsButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         // Play button click sound
         if (buttonClickSound != null && audioSource != null)
         {
@@ -400,6 +404,8 @@ public class MainMenuUI : MonoBehaviour
     
     private void OnShopButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         // Play button click sound
         if (buttonClickSound != null && audioSource != null)
         {
@@ -410,6 +416,8 @@ public class MainMenuUI : MonoBehaviour
 
     private void OnJigsawButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         if (buttonClickSound != null && audioSource != null)
         {
             audioSource.PlayOneShot(buttonClickSound);
@@ -424,6 +432,8 @@ public class MainMenuUI : MonoBehaviour
 
     private void OnSkinSelectButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         if (buttonClickSound != null && audioSource != null)
         {
             audioSource.PlayOneShot(buttonClickSound);
@@ -438,6 +448,8 @@ public class MainMenuUI : MonoBehaviour
 
     private void OnBaseBuildingButtonClick()
     {
+        MenuInterstitial.TryShow();
+
         if (buttonClickSound != null && audioSource != null)
         {
             audioSource.PlayOneShot(buttonClickSound);

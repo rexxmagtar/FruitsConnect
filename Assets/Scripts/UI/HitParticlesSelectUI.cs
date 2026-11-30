@@ -56,6 +56,7 @@ namespace UI
             {
                 closeButton.onClick.AddListener(() => 
                 {
+                    MenuInterstitial.TryShow();
                     PlayButtonClickSound();
                     gameObject.SetActive(false);
                     OnClosed?.Invoke();

@@ -72,6 +72,7 @@ public class SettingsUI : MonoBehaviour
     
     private void OnCloseClicked()
     {
+        MenuInterstitial.TryShow();
         gameObject.SetActive(false);
     }
     
@@ -80,6 +81,7 @@ public class SettingsUI : MonoBehaviour
     /// </summary>
     private void OnMusicToggleClicked()
     {
+        MenuInterstitial.TryShow();
         AudioSettings.Instance.ToggleMusic();
     }
     
@@ -88,6 +90,7 @@ public class SettingsUI : MonoBehaviour
     /// </summary>
     private void OnEffectsToggleClicked()
     {
+        MenuInterstitial.TryShow();
         AudioSettings.Instance.ToggleEffects();
     }
     

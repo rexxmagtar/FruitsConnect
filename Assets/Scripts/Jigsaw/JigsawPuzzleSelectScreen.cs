@@ -38,6 +38,7 @@ namespace JigsawSystem
             {
                 backButton.onClick.AddListener(() => 
                 {
+                    MenuInterstitial.TryShow();
                     if (audioSource != null && buttonClickSound != null)
                     {
                         audioSource.PlayOneShot(buttonClickSound);

@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using JigsawSystem;
 using Core;
-
+using JigsawSystem;
 /// <summary>
 /// Main game controller - handles level loading, gameplay, and win conditions
 /// </summary>

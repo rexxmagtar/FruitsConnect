@@ -213,6 +213,7 @@ namespace UI
 
             if (HitParticlesManager.Instance.IsUnlocked(_data.id))
             {
+                MenuInterstitial.TryShow();
                 HitParticlesManager.Instance.SelectParticle(_data.id);
                 _parentUI.RefreshAllButtons();
                 _parentUI.PlaySelectSound();
@@ -244,6 +245,7 @@ namespace UI
                 }
                 else
                 {
+                    MenuInterstitial.TryShow();
                     if (HitParticlesManager.Instance.UnlockParticle(_data))
                     {
                         HitParticlesManager.Instance.SelectParticle(_data.id);

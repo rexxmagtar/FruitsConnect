@@ -228,6 +228,7 @@ namespace Managers
                     RectTransform buyRect = buyButton.GetComponent<RectTransform>();
                     UpdateLightZone(buyRect);
                     ShowFingerPointer(buyRect);
+                    EnsureCanAffordTutorialUpgrade(damageContainer, mainMenu);
 
                     bool damageUpgraded = false;
                     System.Action<UpgradableParam, bool> onUpgrade = (param, isLevelComp) =>
@@ -260,6 +261,7 @@ namespace Managers
                     RectTransform buyRect = buyButton.GetComponent<RectTransform>();
                     UpdateLightZone(buyRect);
                     ShowFingerPointer(buyRect);
+                    EnsureCanAffordTutorialUpgrade(speedContainer, mainMenu);
 
                     bool speedUpgraded = false;
                     System.Action<UpgradableParam, bool> onUpgrade = (param, isLevelComp) =>
@@ -370,6 +372,24 @@ namespace Managers
             {
                 raycastFilter.SetHole(new Rect(shaderPos, size), true);
             }
+        }
+
+        private void EnsureCanAffordTutorialUpgrade(ProgressPurchaseContainer container, MainMenuUI mainMenu)
+        {
+            UpgradableParam param = GetPrivateField<UpgradableParam>(container, "currentParam");
+            if (param == null || param.CanPurchaseUpgrade() || GameManager.Instance == null)
+            {
+                return;
+            }
+
+            int missing = param.GetUpgradePrice() - SaveDataExtensions.GetTotalCoins();
+            if (missing <= 0)
+            {
+                return;
+            }
+
+            GameManager.Instance.AddCoins(missing);
+            mainMenu.Refresh();
         }
 
         private void ShowFingerPointer(RectTransform target)

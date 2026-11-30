@@ -860,11 +860,11 @@ public class LevelCompleteUI : MonoBehaviour
 
     /// <summary>
     /// Request interstitial when leaving level-complete (continue / return to menu).
-    /// Matches PuzzleTask / MechaSnake timing.
+    /// A claimed rewarded double-reward already showed an ad, so that exit skips the interstitial.
     /// </summary>
-    private static void TryShowLevelCompleteInterstitial()
+    private void TryShowLevelCompleteInterstitial()
     {
-        if (AdsManager.Instance == null)
+        if (hasRewardsBeenDoubled || AdsManager.Instance == null)
         {
             return;
         }
